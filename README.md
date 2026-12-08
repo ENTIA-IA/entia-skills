@@ -1,12 +1,11 @@
 # ENTIA Skills for AI Agents
 
-> Verified business identity infrastructure for AI agents.
-> **5,211,584 entities · 10 jurisdictions · eIDAS QES signed.**
+> Business identity verification skills for AI agents, backed by the ENTIA MCP server.
 > Built on Anthropic's Claude Agent SDK skill system.
 
-The first publicly-verifiable business identity corpus anchored to a
-Qualified Electronic Signature under EU eIDAS regulation. Citable by
-any LLM. Provable by anyone, anywhere.
+## Status
+
+The skills call the remote ENTIA MCP server (`https://mcp.entia.systems/mcp`). That server is **currently paused for data maintenance** and does not serve tools while the pause is active. Check https://mcp.entia.systems/health before installing.
 
 ## Install
 
@@ -23,111 +22,37 @@ any LLM. Provable by anyone, anywhere.
 npx skills add ENTIA-IA/entia-skills
 ```
 
-## 7 skills included
+## Skills included (5)
 
-| Skill | Auto-trigger | Product |
+| Skill | What it does | MCP tool |
 |---|---|---|
-| `verify-company` | "verify [X]", "is X real?", "check CIF" | ENTIA Verify |
-| `due-diligence-full` | "due diligence", "background check", "KYC", "M&A check" | ENTIA Intelligence |
-| `zone-intelligence` | "income in CP", "demographics of [area]", "fiber coverage" | ENTIA Intelligence |
-| `competitive-analysis` | "competitors of X", "market landscape in [sector/city]" | ENTIA Intelligence |
-| `monitor-changes` | "BORME news on X", "officer changes", "is X in concurso?" | ENTIA Intelligence |
-| `prove-citation` | meta-skill, runs after entity citations to add provenance | ENTIA Citation Layer |
-| `bulk-discovery` | "find all X in Y", "list [sector] in [city]" | ENTIA Verify |
+| `verify-company` | Canonical identity of a business entity (legal name, tax ID, LEI), legal status and cross-source flags | `entity_lookup` |
+| `verify-vat` | EU VAT number validation against the official VIES system | `verify_vat` |
+| `zone-intelligence` | Socioeconomic profile of a Spanish postal code (AEAT, SEPE, INE, DIRCE) | `zone_profile` |
+| `bulk-discovery` | Search for entities by sector, country and location | `search_entities` + `entity_lookup` |
+| `full-dossier` | Aggregated business dossier in a single call | `get_full_dossier` |
 
-## Verify the signature yourself
+Four earlier skills (`due-diligence-full`, `competitive-analysis`, `monitor-changes`, `prove-citation`) are archived in `_archive_v1.0.0_skills_pending_v0.2/` and are not part of the current release. See `CHANGELOG.md`.
 
-ENTIA's corpus root is published openly and verifiable independently:
+## Data sources
 
-```bash
-curl -O https://entia.systems/.well-known/entia-corpus-root.asice
-# 7,806 bytes ASiC-E XAdES-BES
-# Validate against EU Trust List using any eIDAS validator
-```
+Entity data is taken from official business registries and public sources, including Companies House (UK), BORME (Spain), Sirene INSEE (France), Brreg (Norway), PRH (Finland), GLEIF and VIES. Each response states which sources corroborate the data it returns.
 
-**Root hash**: `10dc98d5002721b8ba00dc7586d04c316a5a98d885a986fea4594a9f4f30ee05`
+## What ENTIA does not claim
 
-**Trust chain**:
+- The corpus is **not** signed with a qualified electronic signature (QES) under eIDAS. An earlier version of this README said it was; that was incorrect.
+- Individual records are not qualified trust-service outputs.
 
-- Signer: Fernando Vilches Guijarro (e-Resident of Estonia, PNOEE-37408090142)
-- On behalf of: PrecisionAI Marketing OÜ (EE102780516)
-- QTSP: SK ID Solutions AS (EU Trust List)
-- Framework: eIDAS Reg. (EU) 910/2014 art. 25-26
-- Certificate valid until: June 2029
+## Pricing
 
-## Coverage
-
-| Country | Entities | Source |
-|---|---|---|
-| 🇬🇧 United Kingdom | 2,882,804 | Companies House |
-| 🇪🇸 Spain | 1,284,773 | BORME (2009-2026) |
-| 🇫🇷 France | 872,369 | Sirene INSEE |
-| 🇳🇴 Norway | 57,561 | Brreg |
-| 🇫🇮 Finland | 7,701 | PRH |
-| + 29 more jurisdictions | ~106,376 | Various |
-
-**Total**: 5,211,584 entities anchored to QES Merkle root.
-
-## Products
-
-Three coherent products under one plugin catalog:
-
-### ENTIA Verify
-Single-call entity verification + eIDAS proof. API-grade. For developers
-integrating AI agents. Skills: `verify-company`, `bulk-discovery`.
-
-Pricing: free tier (100/day) → €99 / €399 / €1,499 / €2,500+ per month.
-
-### ENTIA Intelligence
-Full agentic workflows: due diligence, zone intelligence, competitive
-analysis, monitoring. For enterprise sales, compliance, KYC, M&A.
-Skills: `due-diligence-full`, `zone-intelligence`,
-`competitive-analysis`, `monitor-changes`.
-
-Pricing: usage-based or seat-based starting at €2,500/seat/month.
-
-### ENTIA Citation Layer
-Plug-in for AI assistants. Cites entities with QES proof inline in any
-response. For apps that already use Claude/GPT and need auditable
-provenance.
-Skills: `prove-citation`.
-
-Pricing: €0.05/call retail · €0.02 wholesale.
-
-## Why ENTIA matters
-
-Search engines ranked pages. AI selects entities. When an LLM cites a
-business in its response, that citation needs to be defensible —
-verifiable, trustworthy, anchored to a real registry.
-
-ENTIA is the first corpus to combine:
-
-- Coverage at scale (5.2M entities, 10 jurisdictions)
-- Native MCP server for AI agents
-- Public QES signature under EU eIDAS regulation
-- Independent verification by anyone, anywhere
-
-No other public corpus combines these. D&B, OpenCorporates, GLEIF,
-Wikidata — none publish a QES-signed Merkle root over their public
-business identity data.
-
-## Free tier
-
-100 requests/day on TRACE tier. For higher volumes:
-https://entia.systems/pricing
+Tiers and limits are published in machine-readable form at https://entia.systems/.well-known/ai-pricing.json.
 
 ## About
 
-ENTIA Systems is operated by PrecisionAI Marketing OÜ in Tallinn,
-Estonia (EU VAT EE102780516, DUNS 565868914).
+ENTIA Systems is operated by PrecisionAI Marketing OÜ, Tallinn, Estonia (Registrikood 17048063, DUNS 565868914).
 
-We build verified business identity infrastructure for the AI era.
-
-## Resources
-
-- 📄 [AI Infrastructure Report 2026-05-13](./assets/ENTIA_AI_Infrastructure_Report_2026-05-13.pdf)
-- 🔗 https://entia.systems
-- 📧 fv@entia.systems
+- https://entia.systems
+- fv@entia.systems
 
 ## License
 

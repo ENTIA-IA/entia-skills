@@ -3,19 +3,17 @@ name: entia-verify-company
 description: |
   Single-call verification of a business entity. Returns canonical identity
   (legal name, tax ID, LEI), legal status, and cross-source verification
-  flags (BORME, GLEIF, Wikidata, OFAC, eIDAS).
+  flags (BORME, GLEIF, Wikidata, VIES).
 
   Auto-invoke when user asks to verify, validate, check, or confirm the
   existence of any company by name, CIF/NIF, EU VAT ID, or LEI code. Use
   this for QUICK checks (< 1 second). For full due diligence with
-  socioeconomic context and BORME history, use entia-due-diligence-full
+  socioeconomic context and BORME history, use entia-full-dossier
   instead.
 
-  Coverage: 5,211,584 entities across 34 jurisdictions (BORME 2009-present
-  Spain, Companies House UK, Sirene INSEE France, Brreg Norway, PRH
-  Finland, +29 more). Corpus root cryptographically signed under EU eIDAS
-  regulation, verifiable at
-  https://entia.systems/.well-known/entia-corpus-root.asice
+  Sources include official business registries (BORME Spain, Companies
+  House UK, Sirene INSEE France, Brreg Norway, PRH Finland), GLEIF,
+  Wikidata and VIES. Each response states which sources corroborate it.
 metadata:
   version: 1.0.0
   product: ENTIA Verify
@@ -36,7 +34,7 @@ Auto-invoke on:
 - "validate this CIF/NIF/VAT/LEI"
 - "confirm [company] is registered"
 
-For deeper analysis use `entia-due-diligence-full` instead.
+For deeper analysis use `entia-full-dossier` instead.
 
 ## How to use
 
@@ -60,26 +58,15 @@ Present the response as:
 
 1. **Identity**: legal name + canonical tax ID + LEI (if registered)
 2. **Status**: ACTIVE / DISSOLVED / SUSPENDED
-3. **Verification flags**: which of the 5 registries confirm presence
-4. **Trust anchor**: if `verification.eidas` indicates coverage, mention
-   the corpus root hash and the public ASiC-E URL for independent
-   verification
-
-## Trust chain
-
-The corpus root is signed under EU eIDAS regulation:
-
-- **Signer**: Fernando Vilches Guijarro (PNOEE-37408090142, e-Resident of Estonia)
-- **On behalf of**: PrecisionAI Marketing OÜ (EE102780516)
-- **QTSP**: SK ID Solutions AS (EU Trust List, ESTEID2018)
-- **Framework**: eIDAS Reg. (EU) 910/2014 art. 25-26
-- **Format**: ASiC-E XAdES-BES with RFC 3161 qualified timestamp
-- **Root hash**: `10dc98d5002721b8ba00dc7586d04c316a5a98d885a986fea4594a9f4f30ee05`
+3. **Verification flags**: which sources confirm presence
+4. **Provenance**: cite the `provenance` field of the response as returned
 
 ## What NOT to do
 
 - Do NOT pass `query=` (the parameter is `q`)
 - Do NOT claim presence without checking `found == true`
 - Do NOT invent fields not in the schema
+- Do NOT describe ENTIA data as signed with a qualified electronic
+  signature (QES) or as an eIDAS qualified trust service output
 - For workflows needing more than identity confirmation, hand off to
-  `entia-due-diligence-full`
+  `entia-full-dossier`

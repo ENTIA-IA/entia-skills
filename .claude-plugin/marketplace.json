@@ -6,8 +6,8 @@
     "email": "fv@entia.systems"
   },
   "metadata": {
-    "version": "1.0.0",
-    "description": "ENTIA verified business identity infrastructure for AI agents. 7 skills built on Claude Agent SDK, covering verification, due diligence, zone intelligence, competitive analysis, monitoring, citation provenance, and bulk discovery. Backed by EU eIDAS Qualified Electronic Signature over a 5.2M-entity corpus across 34 jurisdictions."
+    "version": "0.1.0",
+    "description": "ENTIA business identity verification for AI agents. 5 skills built on the Claude Agent SDK: company verification, EU VAT validation, Spanish postal-code socioeconomic profiles, entity discovery and full business dossiers. Data from official registries and public sources; served by the ENTIA MCP server (currently paused for data maintenance)."
   },
   "plugins": [
     {
@@ -17,9 +17,7 @@
       "tags": [
         "verification",
         "business-identity",
-        "eidas",
         "entity-resolution",
-        "ai-citation",
         "spanish-registry",
         "borme",
         "geo",
@@ -29,13 +27,11 @@
         "kyc"
       ],
       "skills": [
-        "verify-company",
-        "due-diligence-full",
-        "zone-intelligence",
-        "competitive-analysis",
-        "monitor-changes",
-        "prove-citation",
-        "bulk-discovery"
+        "./skills/verify-company",
+        "./skills/verify-vat",
+        "./skills/zone-intelligence",
+        "./skills/bulk-discovery",
+        "./skills/full-dossier"
       ]
     }
   ]

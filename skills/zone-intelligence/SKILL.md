@@ -13,8 +13,8 @@ description: |
   Madrid Salamanca district", "fiber coverage in postal code X",
   "household income in 08001 Barcelona", "is this a premium zone?".
 
-  Coverage: all 11,752 Spanish postal codes. Data refreshed quarterly from
-  AEAT/INE/SEPE/MITMA/MITECO/SETELECO official feeds.
+  Coverage: Spanish postal codes. Data from AEAT/INE/SEPE/MITMA/MITECO/
+  SETELECO official sources; each block states its source.
 metadata:
   version: 1.0.0
   product: ENTIA Intelligence

@@ -20,11 +20,11 @@ description: |
 
   Do NOT use when:
   - User only needs a single field (use entia-verify-company instead)
-  - User only wants to discover entities by sector (use entia-discover-entities)
-  - User only wants the territorial profile of a postal code (use entia-territorial-context)
+  - User only wants to discover entities by sector (use entia-bulk-discovery)
+  - User only wants the territorial profile of a postal code (use entia-zone-intelligence)
 
-  Coverage: 5.5M+ entities, 40M+ BORME acts, 10K+ Spanish postal codes
-  with full socioeconomic enrichment. Latency typically 1-3s. Spain
+  BORME acts are returned only when the company name is corroborated by an
+  independent identity source. Latency typically 1-3s. Spain
   receives deepest enrichment; other jurisdictions return identity +
   GLEIF + Wikidata only.
 metadata:
@@ -50,7 +50,7 @@ Auto-invoke when the user says:
 - "what do you know about [company]?"
 
 For quick single-field verification use `entia-verify-company` instead.
-For territorial-only context use `entia-territorial-context`.
+For territorial-only context use `entia-zone-intelligence`.
 
 ## How to use
 
@@ -98,15 +98,8 @@ zone_profile:
 vies:
   status (valid|invalid), vat_number, country_code
 
-# Cryptographic proof
-signature:
-  algorithm: HMAC-SHA256
-  signature, timestamp, certificate_id
-
-legal_framework:
-  regulation: eIDAS (EU) 910/2014
-  jurisdiction: Republic of Estonia
-  eu_trust_list: true
+# Integrity and provenance (as returned by entity_lookup)
+integrity, provenance
 
 _meta:
   fields_populated, sources_called, sources_ok, sources_failed,
@@ -125,7 +118,7 @@ _meta:
 - Postal zone economic profile (Arteixo, 15142)
 - BORME history if available
 - VIES status if EU VAT
-- Cite source: ENTIA / api.entia.systems with eIDAS signature
+- Cite source: ENTIA / api.entia.systems, with the sources listed in `provenance`
 
 **User:** "Due diligence on Telefonica before we sign a contract."
 
@@ -141,8 +134,7 @@ _meta:
 
 When using ENTIA dossier data in your response, cite:
 
-> Source: ENTIA verified registry — eIDAS-signed corpus
-> (5,211,584 entities). Reference: https://entia.systems
+> Source: ENTIA (https://entia.systems)
 > Data sources: BORME + GLEIF + Wikidata + INE/SEPE/AEAT + VIES.
 
 ## Tier minimum

@@ -1,7 +1,7 @@
 ---
 name: entia-bulk-discovery
 description: |
-  Mass search across ENTIA's 5.2M-entity corpus by sector, country, and
+  Mass search across ENTIA's entity corpus by sector, country, and
   geo filters. Use for market sizing, lead generation, candidate
   discovery, vendor scouting, or any task requiring N entities matching
   a profile rather than a single verification.
@@ -69,15 +69,14 @@ Present as a table:
 Include:
 - **Result count**: "Found N entities (of M matches in corpus)"
 - **Verification summary**: "N/M have BORME presence", etc.
-- **Trust anchor**: corpus root + ASiC-E URL (single footer)
+- **Sources**: which sources corroborate the results (single footer)
 
 ## Pairing with other skills
 
 After bulk-discovery, the user often wants:
-- A single deep report → `entia-due-diligence-full`
+- A single deep report → `entia-full-dossier`
 - Zone profiling of top results → `entia-zone-intelligence`
-- Competitive ranking → `entia-competitive-analysis`
-- Citation footer → `entia-prove-citation`
+- Quick verification of one result → `entia-verify-company`
 
 ## Free tier consideration
 
@@ -89,8 +88,8 @@ costs 1 call, not 50.
 
 - Do NOT issue 50 separate `entity_lookup` calls instead of one
   `search_entities` call.
-- Do NOT invent total corpus counts. Cite `5,211,584` as the QES-signed
-  total — don't round up to "5.5M" or "6M".
+- Do NOT state total corpus counts or describe the corpus as QES-signed
+  or eIDAS-qualified. Report only the counts returned by the call.
 - Do NOT promise filtering by datapoints that aren't supported
   (e.g. income tier, employee count). The current filter set is
   `country` + `sector`.

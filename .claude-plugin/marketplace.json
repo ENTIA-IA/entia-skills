@@ -6,8 +6,8 @@
     "email": "fv@entia.systems"
   },
   "metadata": {
-    "version": "0.1.0",
-    "description": "ENTIA business identity verification for AI agents. 5 skills built on the Claude Agent SDK: company verification, EU VAT validation, Spanish postal-code socioeconomic profiles, entity discovery and full business dossiers. Data from official registries and public sources; served by the ENTIA MCP server (currently paused for data maintenance)."
+    "version": "0.2.0",
+    "description": "ENTIA counterparty verification for AI agents. 5 skills on the ENTIA MCP server: company identity in its official register, sanctions screening, public contracts and grants, full counterparty file and daily monitoring. Official sources only, with a receipt signed by ENTIA."
   },
   "plugins": [
     {
@@ -15,23 +15,21 @@
       "source": "./",
       "category": "data-source",
       "tags": [
-        "verification",
-        "business-identity",
-        "entity-resolution",
-        "spanish-registry",
-        "borme",
-        "geo",
+        "kyb",
+        "counterparty",
+        "company-verification",
+        "sanctions-screening",
+        "public-contracts",
         "due-diligence",
-        "socioeconomic",
         "compliance",
-        "kyc"
+        "mcp"
       ],
       "skills": [
-        "./skills/verify-company",
-        "./skills/verify-vat",
-        "./skills/zone-intelligence",
-        "./skills/bulk-discovery",
-        "./skills/full-dossier"
+        "./skills/verify-counterparty",
+        "./skills/screen-sanctions",
+        "./skills/public-contracts",
+        "./skills/counterparty-file",
+        "./skills/watch-counterparty"
       ]
     }
   ]

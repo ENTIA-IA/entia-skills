@@ -1,11 +1,11 @@
 # ENTIA Skills for AI Agents
 
-> Business identity verification skills for AI agents, backed by the ENTIA MCP server.
+> Counterparty verification skills for AI agents, backed by the ENTIA MCP server.
 > Built on Anthropic's Claude Agent SDK skill system.
 
 ## Status
 
-The skills call the remote ENTIA MCP server (`https://mcp.entia.systems/mcp`). That server is **currently paused for data maintenance** and does not serve tools while the pause is active. Check https://mcp.entia.systems/health before installing.
+The skills call the remote ENTIA MCP server (`https://mcp.entia.systems/mcp`), which serves 8 tools. `cobertura` is free and needs no key; the other 7 need an API key from https://entia.systems/mcp-setup. There is no free plan.
 
 ## Install
 
@@ -24,19 +24,19 @@ npx skills add ENTIA-IA/entia-skills
 
 ## Skills included (5)
 
-| Skill | What it does | MCP tool |
+| Skill | What it does | Main MCP tool |
 |---|---|---|
-| `verify-company` | Canonical identity of a business entity (legal name, tax ID, LEI), legal status and cross-source flags | `entity_lookup` |
-| `verify-vat` | EU VAT number validation against the official VIES system | `verify_vat` |
-| `zone-intelligence` | Socioeconomic profile of a Spanish postal code (AEAT, SEPE, INE, DIRCE) | `zone_profile` |
-| `bulk-discovery` | Search for entities by sector, country and location | `search_entities` + `entity_lookup` |
-| `full-dossier` | Aggregated business dossier in a single call | `get_full_dossier` |
+| `verify-counterparty` | Check that a company exists in its official register and get its legal identity | `verificar_empresa` |
+| `screen-sanctions` | Screen a company against the EU, UN, OFAC and UK consolidated sanctions lists (entities only) | `riesgo_sanciones` |
+| `public-contracts` | List the public contracts a company has won and the grants it has received | `contratos_y_ayudas` |
+| `counterparty-file` | Get the full counterparty file of one company in a single call and a single receipt: register identity, sanctions screening, public contracts and grants | `expediente_contraparte` |
+| `watch-counterparty` | Keep watching a company and read alerts when its register data, sanctions status or public contracts change | `vigilar_contraparte` |
 
-Four earlier skills (`due-diligence-full`, `competitive-analysis`, `monitor-changes`, `prove-citation`) are archived in `_archive_v1.0.0_skills_pending_v0.2/` and are not part of the current release. See `CHANGELOG.md`.
+The five skills of v0.1.0 used tools that the server no longer has. They are kept for reference in `_archive_v0.1.0_retired_tools/` and are not installed. See `CHANGELOG.md`.
 
-## Data sources
+## Coverage
 
-Entity data is taken from official business registries and public sources, including Companies House (UK), BORME (Spain), Sirene INSEE (France), Brreg (Norway), PRH (Finland), GLEIF and VIES. Each response states which sources corroborate the data it returns.
+16,405,439 companies can be checked across 6 national registers (France 9,011,230, United Kingdom 5,500,174, Norway 696,146, Spain 528,127, Estonia 348,865, Ireland 320,897), plus Finland and 3,130,845 active LEI entities worldwide. Counted in each official register on 2026-12-21; the `cobertura` tool returns the current figure. Sources and licences: https://entia.systems/mcp-sources.
 
 ## What ENTIA does not claim
 
@@ -45,7 +45,7 @@ Entity data is taken from official business registries and public sources, inclu
 
 ## Pricing
 
-Tiers and limits are published in machine-readable form at https://entia.systems/.well-known/ai-pricing.json.
+Pay per query with data from EUR 0.05 (Por uso), BUILD EUR 99/month, INTEGRATE EUR 399/month. Prices exclude taxes. Canonical prices: https://entia.systems/.well-known/ai-pricing.json.
 
 ## About
 

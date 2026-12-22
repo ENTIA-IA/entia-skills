@@ -5,6 +5,17 @@ All notable changes to ENTIA Skills will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0] - 2026-12-22
+
+### Changed
+
+- Skills rewritten for the 8 tools the server has today: `verify-counterparty`, `screen-sanctions`, `public-contracts`, `counterparty-file` and `watch-counterparty`.
+- README, marketplace and plugin descriptions no longer say that the server is paused.
+
+### Removed
+
+- `verify-company`, `verify-vat`, `zone-intelligence`, `bulk-discovery` and `full-dossier`: their tools were retired from the server. Archived in `_archive_v0.1.0_retired_tools/`.
+
 ## [0.1.0] - 2026-05-14 (reliability-first re-release, supersedes v1.0.0)
 
 > **Deliberate version reset.** The earlier v1.0.0 release (same date,

@@ -1,7 +1,7 @@
 {
   "name": "entia-skills",
-  "version": "0.1.0",
-  "description": "Business identity verification skills for AI agents. 5 skills on the ENTIA MCP server: company verification, EU VAT validation (VIES), Spanish postal-code socioeconomic profiles (AEAT/SEPE/INE/DIRCE), entity discovery and full business dossiers. Data from official registries and public sources. Built on Anthropic's Claude Agent SDK.",
+  "version": "0.2.0",
+  "description": "ENTIA counterparty verification for AI agents. 5 skills on the ENTIA MCP server: company identity in its official register, sanctions screening, public contracts and grants, full counterparty file and daily monitoring. Official sources only, with a receipt signed by ENTIA.",
   "author": {
     "name": "ENTIA Systems",
     "email": "fv@entia.systems",

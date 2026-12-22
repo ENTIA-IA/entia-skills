@@ -10,7 +10,7 @@ metadata:
 
 Call `contratos_y_ayudas` with the identifier. Spain covers PLACSP and BDNS; other countries return TED award notices and CORDIS projects.
 
-For a Spanish company, `habilitaciones` (by `nif`) tells in which official sector and regional registers it is listed.
+For a Spanish company, `habilitaciones` (by `nif`) tells whether it is in one of five regional registers: cooperatives of Andalusia and Galicia, industrial safety agents of Catalonia, installation companies of Aragon and social care centre owners of Madrid.
 
 ## Price
 

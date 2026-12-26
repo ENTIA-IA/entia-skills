@@ -5,6 +5,15 @@ All notable changes to ENTIA Skills will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0] - 2026-12-26
+
+### Changed
+
+- Skills use the English tool names and arguments (`country`, `company_id`, `company_name`) that the server has had since 2026-12-23. The earlier Spanish names keep working on the server.
+- The first 50 queries with data are free for each customer. The counterparty file, the monitoring and the market report are always paid.
+- The OFAC screening is described as what it is: the SDN list.
+- README figures updated to the count of 2026-12-24.
+
 ## [0.2.0] - 2026-12-22
 
 ### Changed

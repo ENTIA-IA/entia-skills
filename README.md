@@ -5,7 +5,9 @@
 
 ## Status
 
-The skills call the remote ENTIA MCP server (`https://mcp.entia.systems/mcp`), which serves 8 tools. `cobertura` is free and needs no key; the other 7 need an API key from https://entia.systems/mcp-setup. There is no free plan.
+The skills call the remote ENTIA MCP server (`https://mcp.entia.systems/mcp`), which serves 9 tools. `coverage_and_prices` is free and needs no key; the other 8 need an API key from https://entia.systems/mcp-setup.
+
+**First 50 queries free.** Each customer gets 50 queries with data at no cost, once, without a card and with a verified email: https://entia.systems/mcp-setup#free. The counterparty file, the monitoring and the market report are always paid. Nothing is charged automatically when the 50 run out.
 
 ## Install
 
@@ -26,17 +28,17 @@ npx skills add ENTIA-IA/entia-skills
 
 | Skill | What it does | Main MCP tool |
 |---|---|---|
-| `verify-counterparty` | Check that a company exists in its official register and get its legal identity | `verificar_empresa` |
-| `screen-sanctions` | Screen a company against the EU, UN, OFAC and UK consolidated sanctions lists (entities only) | `riesgo_sanciones` |
-| `public-contracts` | List the public contracts a company has won and the grants it has received | `contratos_y_ayudas` |
-| `counterparty-file` | Get the full counterparty file of one company in a single call and a single receipt: register identity, sanctions screening, public contracts and grants | `expediente_contraparte` |
-| `watch-counterparty` | Keep watching a company and read alerts when its register data, sanctions status or public contracts change | `vigilar_contraparte` |
+| `verify-counterparty` | Check that a company exists in its official register and get its legal identity | `verify_company` |
+| `screen-sanctions` | Screen a company against the EU, UN and UK consolidated sanctions lists and the US OFAC SDN list (entities only) | `screen_sanctions` |
+| `public-contracts` | List the public contracts a company has won and the grants it has received | `public_contracts_and_grants` |
+| `counterparty-file` | Get the full counterparty file of one company in a single call and a single receipt: register identity, sanctions screening, public contracts and grants | `counterparty_due_diligence_report` |
+| `watch-counterparty` | Keep watching a company and read alerts when its register data, sanctions status or public contracts change | `monitor_company` |
 
 The five skills of v0.1.0 used tools that the server no longer has. They are kept for reference in `_archive_v0.1.0_retired_tools/` and are not installed. See `CHANGELOG.md`.
 
 ## Coverage
 
-16,405,439 companies can be checked across 6 national registers (France 9,011,230, United Kingdom 5,500,174, Norway 696,146, Spain 528,127, Estonia 348,865, Ireland 320,897), plus Finland and 3,130,845 active LEI entities worldwide. Counted in each official register on 2026-12-21; the `cobertura` tool returns the current figure. Sources and licences: https://entia.systems/mcp-sources.
+16,368,122 companies can be checked across 6 national registers (France 9,014,434, United Kingdom 5,492,965, Norway 696,274, Spain 494,338, Estonia 348,979, Ireland 321,132), plus Finland and 3,135,115 active LEI entities worldwide. Counted on 2026-12-24; the `coverage_and_prices` tool returns the current figure. Sources and licences: https://entia.systems/mcp-sources.
 
 ## What ENTIA does not claim
 
@@ -45,7 +47,7 @@ The five skills of v0.1.0 used tools that the server no longer has. They are kep
 
 ## Pricing
 
-Pay per query with data from EUR 0.05 (Por uso), BUILD EUR 99/month, INTEGRATE EUR 399/month. Prices exclude taxes. Canonical prices: https://entia.systems/.well-known/ai-pricing.json.
+First 50 queries with data free, once per customer. Then pay per query with data from EUR 0.05 (Por uso, prepaid balance of EUR 5, 20 or 50), BUILD EUR 99/month, INTEGRATE EUR 399/month. Prices exclude taxes. Canonical prices: https://entia.systems/.well-known/ai-pricing.json.
 
 ## About
 

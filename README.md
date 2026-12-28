@@ -5,7 +5,7 @@
 
 ## Status
 
-The skills call the remote ENTIA MCP server (`https://mcp.entia.systems/mcp`), which serves 9 tools. `coverage_and_prices` is free and needs no key; the other 8 need an API key from https://entia.systems/mcp-setup.
+The skills call the remote ENTIA MCP server (`https://mcp.entia.systems/mcp`), which serves 9 tools. `coverage_and_prices` is free and needs no key; the other 8 need an API key from https://entia.systems/mcp-setup. Until 2027-01-10, `verify_company`, `spain_regional_registers` and `public_contracts_and_grants` give each user 3 trial answers with data in total without a key.
 
 **First 50 queries free.** Each customer gets 50 queries with data at no cost, once, without a card and with a verified email: https://entia.systems/mcp-setup#free. The counterparty file, the monitoring and the market report are always paid. Nothing is charged automatically when the 50 run out.
 
